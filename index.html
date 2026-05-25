@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chord Pad</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <h2>Saved Setups</h2>
+            <div class="save-section">
+                <input type="text" id="setupNameInput" placeholder="Enter setup name..." maxlength="30">
+                <button id="saveSetup" class="btn btn-save">Save Current</button>
+            </div>
+            <div class="load-section">
+                <input type="text" id="setupSearchInput" placeholder="Search setups..." autocomplete="off">
+                <div id="setupList" class="setup-list">
+                    <!-- Saved setups will be listed here -->
+                </div>
+            </div>
+        </aside>
+        <div class="container">
+            <h1>Chord Pad</h1>
+            <div class="controls">
+                <button id="swapMode" class="btn btn-swap">Swap Mode</button>
+                <button id="clearAll" class="btn">Clear All Chords</button>
+            </div>
+            <canvas id="padCanvas" width="800" height="600"></canvas>
+        <div id="chordSelector" class="chord-selector hidden">
+            <h3>Select Chord for Pad <span id="selectedPad"></span></h3>
+            <div class="chord-search">
+                <input type="text" id="chordSearchInput" placeholder="Type chord name (e.g., Cmaj7, Dm7, F#7b9)" autocomplete="off">
+                <div id="chordSearchResults" class="chord-search-results"></div>
+            </div>
+            <div class="notation-toggle">
+                <button id="toggleNotation" class="btn btn-toggle active" data-notation="sharps">Sharps (♯)</button>
+                <button id="toggleNotationFlats" class="btn btn-toggle" data-notation="flats">Flats (♭)</button>
+            </div>
+            <div class="root-selector">
+                <button class="root-btn active" data-root="C" data-sharp="C" data-flat="C">C</button>
+                <button class="root-btn" data-root="C#" data-sharp="C#" data-flat="Db">C#</button>
+                <button class="root-btn" data-root="D" data-sharp="D" data-flat="D">D</button>
+                <button class="root-btn" data-root="D#" data-sharp="D#" data-flat="Eb">D#</button>
+                <button class="root-btn" data-root="E" data-sharp="E" data-flat="E">E</button>
+                <button class="root-btn" data-root="F" data-sharp="F" data-flat="F">F</button>
+                <button class="root-btn" data-root="F#" data-sharp="F#" data-flat="Gb">F#</button>
+                <button class="root-btn" data-root="G" data-sharp="G" data-flat="G">G</button>
+                <button class="root-btn" data-root="G#" data-sharp="G#" data-flat="Ab">G#</button>
+                <button class="root-btn" data-root="A" data-sharp="A" data-flat="A">A</button>
+                <button class="root-btn" data-root="A#" data-sharp="A#" data-flat="Bb">A#</button>
+                <button class="root-btn" data-root="B" data-sharp="B" data-flat="B">B</button>
+            </div>
+            <div id="chordButtons" class="chord-buttons">
+                <!-- Chords will be generated dynamically -->
+            </div>
+            <div class="bass-note-selector">
+                <label>Bass Note (Slash Chord):</label>
+                <div class="bass-note-buttons">
+                    <button class="bass-note-btn" data-bass="none">None</button>
+                    <button class="bass-note-btn" data-bass="C" data-sharp="C" data-flat="C">C</button>
+                    <button class="bass-note-btn" data-bass="C#" data-sharp="C#" data-flat="Db">C#</button>
+                    <button class="bass-note-btn" data-bass="D" data-sharp="D" data-flat="D">D</button>
+                    <button class="bass-note-btn" data-bass="D#" data-sharp="D#" data-flat="Eb">D#</button>
+                    <button class="bass-note-btn" data-bass="E" data-sharp="E" data-flat="E">E</button>
+                    <button class="bass-note-btn" data-bass="F" data-sharp="F" data-flat="F">F</button>
+                    <button class="bass-note-btn" data-bass="F#" data-sharp="F#" data-flat="Gb">F#</button>
+                    <button class="bass-note-btn" data-bass="G" data-sharp="G" data-flat="G">G</button>
+                    <button class="bass-note-btn" data-bass="G#" data-sharp="G#" data-flat="Ab">G#</button>
+                    <button class="bass-note-btn" data-bass="A" data-sharp="A" data-flat="A">A</button>
+                    <button class="bass-note-btn" data-bass="A#" data-sharp="A#" data-flat="Bb">A#</button>
+                    <button class="bass-note-btn" data-bass="B" data-sharp="B" data-flat="B">B</button>
+                </div>
+            </div>
+            <div class="selector-actions">
+                <button id="clearChord" class="btn btn-secondary">Clear Chord</button>
+                <button id="cancelSelector" class="btn btn-secondary">Cancel</button>
+            </div>
+        </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
+
